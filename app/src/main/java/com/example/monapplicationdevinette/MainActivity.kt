@@ -27,10 +27,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MonApp() {
 
-    // Récupérer les lettres depuis strings.xml
     val lettres = stringArrayResource(id = R.array.liste_lettres)
 
-    // État de la lettre affichée
+
     var lettre by remember { mutableStateOf(lettres.random()) }
 
     Column(
@@ -43,14 +42,14 @@ fun MonApp() {
 
         Spacer(modifier = Modifier.height(40.dp))
 
-        // Lettre au centre
+
         Text(
             text = lettre,
             fontSize = 120.sp,
             fontWeight = FontWeight.Bold
         )
 
-        // Bouton en bas
+
         Button(
             onClick = {
                 lettre = lettres.random()
